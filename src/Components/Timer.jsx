@@ -1,11 +1,17 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import TimerDisplay from "./TimerDisplay";
 import TimerControls from "./TimerControls";
 const Timer = () => {
   const timerRef = useRef(null);
 
-  const [time, setTime] = useState(0);
+  const [time, setTime] = useState(() => {
+    return Number(localStorage.getItem("time") || 0);
+  });
   const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("time", time);
+  }, [time]);
 
   const toggleTimer = () => {
     if (isRunning) {
@@ -28,6 +34,7 @@ const Timer = () => {
     timerRef.current = null;
     setIsRunning(false);
     setTime(0);
+    localStorage.removeItem("time");
   };
 
   return (
